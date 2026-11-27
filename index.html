@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neon Limits — Calculus Practice</title>
+  <meta name="description" content="Offline practice for derivatives and antiderivatives: 4 levels, 800 multiple-choice questions with worked solutions.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== Background scene (pure CSS/SVG, original artwork) ===== -->
+  <div class="scene" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <svg class="skyline" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a0b47"/><stop offset="1" stop-color="#0d0220"/>
+        </linearGradient>
+        <pattern id="win" width="14" height="18" patternUnits="userSpaceOnUse">
+          <rect x="4" y="5" width="4" height="6" fill="#ff7ab8" opacity=".55"/>
+        </pattern>
+      </defs>
+      <path fill="url(#bld)" d="M0 260V170h40v-30h30v50h25V120h20v-20h30v20h15v140zM150 260V150h35V95h12V70h6v25h12v55h30v110zM260 260V130h45v-25h30v25h20v130zM370 260V60h18V35h10v25h18v200zM430 260V140h50v-40h30v160zM525 260V110h25V80h40v30h20v150zM625 260V160h30v-50h45v150zM715 260V45h14V20h8v25h14v215zM770 260V125h55v135zM840 260V95h22V75h36v20h22v165zM935 260V150h40v-35h35v145zM1025 260V100h30V70h20v30h25v160zM1115 260V140h45v-20h40v140z"/>
+      <path fill="url(#win)" d="M375 70h36v190h-36zM720 55h26v205h-26zM530 120h75v140h-75zM845 105h70v155h-70zM1030 110h65v150h-65zM158 160h60v100h-60z"/>
+    </svg>
+    <svg class="palm palm-l" viewBox="0 0 300 520">
+      <path d="M150 520 C 140 400, 120 300, 170 120" stroke="#0a0118" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <g fill="#0a0118" transform="translate(170 120)">
+        <path d="M0 0 C 50 -40 120 -30 160 20 C 110 -5 60 -5 0 0Z"/>
+        <path d="M0 0 C 40 -70 100 -90 150 -70 C 100 -55 50 -40 0 0Z"/>
+        <path d="M0 0 C -20 -70 10 -120 50 -140 C 30 -100 15 -50 0 0Z"/>
+        <path d="M0 0 C -60 -50 -130 -40 -170 0 C -120 -15 -60 -15 0 0Z"/>
+        <path d="M0 0 C -50 10 -110 50 -130 110 C -90 60 -50 30 0 0Z"/>
+        <path d="M0 0 C 40 10 100 50 120 110 C 80 65 40 30 0 0Z"/>
+      </g>
+    </svg>
+    <svg class="palm palm-r" viewBox="0 0 300 520">
+      <path d="M150 520 C 160 400, 190 300, 130 140" stroke="#0a0118" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <g fill="#0a0118" transform="translate(130 140)">
+        <path d="M0 0 C 50 -40 120 -30 160 20 C 110 -5 60 -5 0 0Z"/>
+        <path d="M0 0 C 30 -60 90 -90 140 -80 C 90 -55 45 -35 0 0Z"/>
+        <path d="M0 0 C -40 -60 -100 -80 -150 -60 C -100 -45 -50 -30 0 0Z"/>
+        <path d="M0 0 C -60 -20 -130 0 -160 50 C -110 20 -60 10 0 0Z"/>
+        <path d="M0 0 C -30 30 -60 80 -60 130 C -40 80 -20 40 0 0Z"/>
+        <path d="M0 0 C 40 20 90 60 100 120 C 70 75 35 35 0 0Z"/>
+      </g>
+    </svg>
+    <div class="water"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <main id="app">
+    <!-- ===== Home ===== -->
+    <section id="screen-home" class="screen">
+      <header class="logo" role="banner">
+        <span class="logo-top">Neon</span>
+        <h1 class="logo-main">Limits</h1>
+        <span class="logo-script">calculus after dark</span>
+      </header>
+      <p class="intro">Pick your game. Four levels each. Five choices, three tries, and the full solution every time.</p>
+      <div class="modes">
+        <button class="mode-card" data-mode="deriv">
+          <span class="mode-glyph" aria-hidden="true">d/dx</span>
+          <span class="mode-name">Derivatives</span>
+          <span class="mode-sub">Rates of change · 400 questions</span>
+        </button>
+        <button class="mode-card alt" data-mode="anti">
+          <span class="mode-glyph" aria-hidden="true">∫</span>
+          <span class="mode-name">Antiderivatives</span>
+          <span class="mode-sub">Undo the derivative · 400 questions</span>
+        </button>
+      </div>
+      <p class="foot">Works offline · progress saved on this device · <a href="tests.html">answer-key tests</a></p>
+    </section>
+
+    <!-- ===== Level select ===== -->
+    <section id="screen-level" class="screen" hidden>
+      <div class="topbar">
+        <button class="btn ghost" data-go="home">← Back</button>
+        <h2 class="section-title" id="level-title">Derivatives</h2>
+      </div>
+      <div class="levels" id="levels"></div>
+      <div class="length">
+        <span class="length-label">Round length</span>
+        <div class="chips" role="radiogroup" aria-label="Questions per round" id="chips">
+          <button class="chip" role="radio" data-len="10">10</button>
+          <button class="chip" role="radio" data-len="20">20</button>
+          <button class="chip" role="radio" data-len="50">50</button>
+          <button class="chip" role="radio" data-len="100">All 100</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Quiz ===== -->
+    <section id="screen-quiz" class="screen" hidden>
+      <div class="hud">
+        <button class="btn ghost small" id="quit">✕ Quit</button>
+        <div class="hud-mid">
+          <span class="hud-mode" id="hud-mode"></span>
+          <span class="hud-count" id="hud-count"></span>
+        </div>
+        <div class="hud-right">
+          <span class="hud-score" id="hud-score">0 pts</span>
+          <span class="tries" id="tries" aria-label="Tries left"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+
+      <article class="card q-card">
+        <div class="q-topic" id="q-topic"></div>
+        <div class="q-prompt" id="q-prompt"></div>
+        <div class="q-expr m" id="q-expr"></div>
+      </article>
+
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+      <article class="card solution" id="solution" hidden>
+        <h3>Worked solution</h3>
+        <ol id="steps"></ol>
+      </article>
+      <div class="next-row"><button class="btn primary" id="next" hidden>Next →</button></div>
+      <p class="keys-hint">Keys: <kbd>1</kbd>–<kbd>5</kbd> to answer · <kbd>Enter</kbd> for next</p>
+    </section>
+
+    <!-- ===== Summary ===== -->
+    <section id="screen-summary" class="screen" hidden>
+      <div class="card summary">
+        <div class="sum-label">Round complete</div>
+        <div class="rank" id="rank"></div>
+        <div class="sum-score" id="sum-score"></div>
+        <div class="stats" id="stats"></div>
+        <div class="sum-best" id="sum-best"></div>
+        <div class="sum-actions">
+          <button class="btn primary" id="again">Play again</button>
+          <button class="btn" data-go="level">Levels</button>
+          <button class="btn ghost" data-go="home">Home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="problems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
